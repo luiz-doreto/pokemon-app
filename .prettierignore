@@ -1,0 +1,28 @@
+# Dependencies
+node_modules
+
+# Expo
+.expo
+.expo-shared
+dist
+
+# Build
+build
+android
+ios
+
+# Testing
+coverage
+
+# Misc
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment
+.env
+.env.local
+.env.production.local
+.env.development.local

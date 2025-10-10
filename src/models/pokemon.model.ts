@@ -9,4 +9,4 @@ export interface Pokemon {
   name: string;
   url: string;
   isInDeck?: boolean;
-};
+}
