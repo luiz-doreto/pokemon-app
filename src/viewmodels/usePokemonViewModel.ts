@@ -1,12 +1,12 @@
 import { POKEMON_LIST_URL } from "@/constants";
-import { getPokemons } from "@/models/api/pokemonApi";
+import { fetchData } from "@/models/api/pokemonApi";
 import { PokemonAPI } from "@/models/pokemon.model";
 import { useInfiniteQuery } from "@tanstack/react-query";
 
 const usePokemonViewModel = () => {
   const { data, isLoading, isError, fetchNextPage, hasNextPage } = useInfiniteQuery<PokemonAPI>({
     queryKey: ['pokemons'],
-    queryFn: ({ pageParam }) => getPokemons(pageParam as string),
+    queryFn: ({ pageParam }) => fetchData(pageParam as string),
     initialPageParam: POKEMON_LIST_URL,
     getNextPageParam: (lastPage) => lastPage.next,
     getPreviousPageParam: (lastPage) => lastPage.previous,

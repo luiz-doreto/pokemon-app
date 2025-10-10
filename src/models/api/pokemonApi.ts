@@ -1,6 +1,4 @@
-import { PokemonAPI } from "../pokemon.model";
-
-export const getPokemons = async (url: string): Promise<PokemonAPI> => {
+export const fetchData = async (url: string) => {
  const response = await fetch(url);
  return response.json();
 }
