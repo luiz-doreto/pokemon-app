@@ -25,9 +25,14 @@ const AppLayout = () => {
       screenOptions={{
         headerTransparent: true,
         headerBlurEffect: 'light',
+        headerBackButtonDisplayMode: 'minimal',
       }}
     >
       <Stack.Screen name="index" options={{ title: 'Pokemons' }} />
+      <Stack.Screen
+        name="details/[key]"
+        options={{ title: 'Pokemon Details' }}
+      />
     </Stack>
   );
 };

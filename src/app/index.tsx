@@ -1,9 +1,11 @@
+import { colors } from '@/colors';
+import GradientView from '@/components/GradientView';
 import PokemonCard from '@/components/PokemonCard';
 import { Pokemon } from '@/models/pokemon.model';
 import usePokemonViewModel from '@/viewmodels/usePokemonViewModel';
 import { FlashList } from '@shopify/flash-list';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useCallback } from 'react';
+import { StyleSheet } from 'react-native';
 
 const Catalog = () => {
   const { pokemons, fetchNextPage } = usePokemonViewModel();
@@ -22,12 +24,7 @@ const Catalog = () => {
   const keyExtractor = useCallback((item: Pokemon) => item.name, []);
 
   return (
-    <LinearGradient
-      colors={['#667eea', '#764ba2', '#f093fb']}
-      style={{
-        flex: 1,
-      }}
-    >
+    <GradientView colors={colors.background} style={styles.container}>
       <FlashList
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={{ padding: 12 }}
@@ -40,8 +37,14 @@ const Catalog = () => {
         onEndReached={fetchNextPage}
         onEndReachedThreshold={0.5}
       />
-    </LinearGradient>
+    </GradientView>
   );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+});
 
 export default Catalog;

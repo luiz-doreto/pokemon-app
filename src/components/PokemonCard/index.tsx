@@ -1,5 +1,6 @@
 import usePokemonDetailsViewModel from '@/viewmodels/usePokemonDetailsViewModel';
 import { Image } from 'expo-image';
+import { Link } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import TypesContainer from '../TypesContainer';
 import { PokemonCardType } from './types';
@@ -8,35 +9,41 @@ const PokemonCard = ({ name, url, onPress, isInDeck }: PokemonCardType) => {
   const { pokemon, imageUri } = usePokemonDetailsViewModel({ url });
 
   return (
-    <Pressable
+    <Link
       style={[styles.container, isInDeck ? styles.selectedStyle : null]}
-      onPress={() => onPress({ name, url: imageUri || '' })}
+      href={{
+        pathname: '/details/[key]',
+        params: { key: url },
+      }}
+      asChild
     >
-      <Image
-        key={imageUri}
-        source={{ uri: imageUri as string }}
-        style={styles.image}
-      />
-      <View style={styles.textContainer}>
-        <Text style={styles.name}>{name}</Text>
-        {pokemon && (
-          <>
-            <TypesContainer types={pokemon.types} />
-            <View style={styles.statsRow}>
-              <Text style={styles.statText}>
-                HP: {pokemon.stats[0].base_stat}
-              </Text>
-              <Text style={styles.statText}>
-                ATK: {pokemon.stats[1].base_stat}
-              </Text>
-              <Text style={styles.statText}>
-                DEF: {pokemon.stats[2].base_stat}
-              </Text>
-            </View>
-          </>
-        )}
-      </View>
-    </Pressable>
+      <Pressable onPress={() => onPress({ name, url: imageUri || '' })}>
+        <Image
+          key={imageUri}
+          source={{ uri: imageUri as string }}
+          style={styles.image}
+        />
+        <View style={styles.textContainer}>
+          <Text style={styles.name}>{name}</Text>
+          {pokemon && (
+            <>
+              <TypesContainer types={pokemon.types} />
+              <View style={styles.statsRow}>
+                <Text style={styles.statText}>
+                  HP: {pokemon.stats[0].base_stat}
+                </Text>
+                <Text style={styles.statText}>
+                  ATK: {pokemon.stats[1].base_stat}
+                </Text>
+                <Text style={styles.statText}>
+                  DEF: {pokemon.stats[2].base_stat}
+                </Text>
+              </View>
+            </>
+          )}
+        </View>
+      </Pressable>
+    </Link>
   );
 };
 
