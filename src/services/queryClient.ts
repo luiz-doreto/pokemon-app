@@ -1,3 +1,5 @@
+import { POKEMON_LIST_URL } from '@/constants';
+import { fetchData } from '@/models/api/pokemonApi';
 import { QueryClient } from '@tanstack/react-query';
 
 export const client = new QueryClient({
@@ -8,3 +10,10 @@ export const client = new QueryClient({
     },
   },
 });
+
+export const prefetchPokemons = async () => {
+  await client.ensureQueryData({
+    queryKey: ['pokemons'],
+    queryFn: () => fetchData(POKEMON_LIST_URL),
+  });
+};
